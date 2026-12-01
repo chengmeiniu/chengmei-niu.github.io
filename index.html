@@ -5,20 +5,22 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Chengmei Niu | Personal Homepage</title>
+<title>Chengmei Niu (牛成梅) | Randomized Numerical Linear Algebra</title>
+<meta name="description" content="Chengmei Niu studies randomized algorithms for regression, matrix approximation, and optimization at Huazhong University of Science and Technology."/>
 <link href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" rel="stylesheet"/>
 <script defer="" src="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.js"></script>
 <script defer="" onload="renderMathInElement(document.body);" src="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/contrib/auto-render.min.js"></script>
 <style>
     body {
-      font-family: "Helvetica Neue", sans-serif;
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.55;
       background: #fdfaf6;
       color: #333;
       margin: 0;
       padding: 0;
     }
     header {
-      background-color: #fdfaf6; color: #222;
+      background-color: #fdfaf6;
       color: #222;
       text-align: center;
       padding: 2rem;
@@ -29,12 +31,14 @@
   border-radius: 50%;
   border: 3px solid white;
   object-fit: cover;
-  margin-bottom: 1rem;
+  object-position: center 30%;
 }
     nav {
       background-color: #fdfaf6;
       display: flex;
       justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.25rem;
       text-align: center;
       padding: 1rem;
 }
@@ -42,7 +46,7 @@
   color: #003262;
   font-weight: bold;
   text-decoration: none;
-  margin: 0 0.75rem;
+  padding: 0.25rem 0;
 }
 
     main {
@@ -55,6 +59,27 @@
     }
     h1, h2 {
       color: #003262;
+    }
+    header h1 {
+      margin: 0.5rem 0 0;
+    }
+    header h1 span {
+      font-size: 0.72em;
+      font-weight: 500;
+    }
+    header p {
+      margin: 0.3rem 0 1rem;
+    }
+    a {
+      color: #005687;
+      text-underline-offset: 0.16em;
+    }
+    a:focus-visible {
+      outline: 3px solid #005f99;
+      outline-offset: 3px;
+    }
+    .publications li {
+      margin-bottom: 1rem;
     }
     .contact-info {
       font-size: 0.95rem;
@@ -75,7 +100,7 @@
     }
     .card-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
       gap: 1rem;
     }
     .card {
@@ -92,87 +117,104 @@
 </head>
 <body>
 <header>
-<img alt="Avatar" class="avatar" src="avatar.jpg"/>
-<h1>Chengmei Niu</h1>
-<a class="btn" href="CV_English.pdf" target="_blank">English CV (PDF)</a>
-<a class="btn" href="CV_Chinese.pdf" target="_blank">中文简历 (PDF)</a>
-</header><nav>
+<img alt="Chengmei Niu" class="avatar" src="avatar.jpg" width="160" height="160"/>
+<h1>Chengmei Niu <span lang="zh-CN">牛成梅</span></h1>
+<p>Ph.D. student in Information and Communication Engineering<br/>
+Huazhong University of Science and Technology · Wuhan, China</p>
+<a class="btn" href="mailto:chengmeiniu@hust.edu.cn?subject=Academic%20CV%20request">Request a CV by email</a>
+</header>
+<nav aria-label="Sections">
 <a href="#about">About</a>
 <a href="#research">Research</a>
-<a href="#projects">Projects</a>
 <a href="#publications">Publications</a>
+<a href="#projects">Projects</a>
 <a href="#contact">Contact</a>
 </nav>
 <main>
 <section id="about">
-<h2>About Me</h2>
-<p>I am a Ph.D. student at the School of Electronic Information and Communications, Huazhong University of Science and Technology (HUST), supervised by Prof. Zhenyu Liao. My background also includes an M.Sc. in Mathematics and Statistics from Chongqing University, and a B.E. in Economic Statistics from the School of Mathematics and Statistics, Ludong University.</p>
+<h2>About me</h2>
+<p>I work with <a href="https://zhenyu-liao.github.io/">Zhenyu Liao</a> at HUST’s School of Electronic Information and Communications. Before joining HUST, I studied statistics at Chongqing University and economic statistics at Ludong University.</p>
 </section>
 <section id="research">
-<h2>Research Interests</h2>
+<h2>Research</h2>
+<p>I study how sampling the rows or columns of a large matrix changes a statistical estimate. Sampling makes a least-squares fit or a Newton step cheaper to compute, yet even an unbiased matrix estimate can give a biased answer after inversion. I use randomized numerical linear algebra and non-asymptotic random matrix theory to quantify these errors and design corrections.</p>
+</section>
+<section id="publications" class="publications">
+<h2>Publications</h2>
+<h3>2026</h3>
 <ul>
-<li>Random Matrix Theory</li>
-<li>Machine Learning</li>
-<li>Randomized Numerical Linear Algebra</li>
+  <li>
+    <a href="https://arxiv.org/abs/2605.24955">Debiasing Random Oblique Projections for Subsampled OLS and Fast CUR in High Dimensions</a><br/>
+    <strong>Chengmei Niu</strong>, Sachin Garg, Michał Dereziński, Zhenyu Liao.<br/>
+    <em>Advances in Neural Information Processing Systems</em> (NeurIPS 2026). Accepted.
+    <a href="https://github.com/chengmeiniu/debiased-oblique-projections">Experimental code</a>
+  </li>
+</ul>
+<h3>2025</h3>
+<ul>
+  <li>
+    <a href="https://proceedings.mlr.press/v267/niu25c.html">Fundamental Bias in Inverting Random Sampling Matrices with Application to Sub-sampled Newton</a><br/>
+    <strong>Chengmei Niu</strong>, Zhenyu Liao, Zenan Ling, Michael W. Mahoney.<br/>
+    <em>International Conference on Machine Learning</em> (ICML 2025), <strong>oral presentation</strong>.
+    <a href="https://arxiv.org/abs/2502.13583">arXiv</a> ·
+    <a href="https://icml.cc/media/icml-2025/Slides/47233.pdf">Talk slides (PDF)</a>
+  </li>
+</ul>
+<h3>2024</h3>
+<ul>
+  <li>
+    <a href="https://doi.org/10.1016/j.knosys.2024.111426">Optimal subsampling for high-dimensional ridge regression</a><br/>
+    Hanyu Li, <strong>Chengmei Niu</strong>.<br/>
+    <em>Knowledge-Based Systems</em> 286, 111426.
+  </li>
+</ul>
+<h3>2023</h3>
+<ul>
+  <li>
+    <a href="https://doi.org/10.1007/s00362-022-01367-z">Optimal subsampling for functional quantile regression</a><br/>
+    Qian Yan, Hanyu Li, <strong>Chengmei Niu</strong>.<br/>
+    <em>Statistical Papers</em> 64, 1943–1968.
+  </li>
+  <li>
+    <a href="https://doi.org/10.1016/j.cam.2023.115063">Optimal sampling algorithms for block matrix multiplication</a><br/>
+    <strong>Chengmei Niu</strong>, Hanyu Li.<br/>
+    <em>Journal of Computational and Applied Mathematics</em> 425, 115063.
+  </li>
+</ul>
+<h3>Preprints</h3>
+<ul>
+  <li>
+    <a href="https://arxiv.org/abs/2306.08489">Analysis and Approximate Inference of Large Random Kronecker Graphs</a><br/>
+    Zhenyu Liao, Yuanqian Xia, <strong>Chengmei Niu</strong>, Yong Xiao.<br/>
+    arXiv:2306.08489, 2023 (revised 2024).
+  </li>
 </ul>
 </section>
 <section id="projects">
 <h2>Projects</h2>
 <div class="card-grid">
-<div class="card">
-<h3>RIS-MIMO Coded Caching</h3>
-<p>Jointly optimizing channel reflection and caching to improve wireless system performance under spatial multiplexing.</p>
+  <article class="card">
+    <h3>Subsampled least squares and fast CUR</h3>
+    <p>How much do fitted values change when we sample observations? We trace this error to the bias and variance of a random oblique projection and use the same analysis to improve matrix approximations built from sampled columns and rows.</p>
+    <a href="https://github.com/chengmeiniu/debiased-oblique-projections">Code for the regression and CUR experiments</a>
+  </article>
+  <article class="card">
+    <h3>Second-order and distributed optimization</h3>
+    <p>A sample of the data gives a cheaper estimate of the Hessian. I study how inverting that estimate changes a Newton step and how to combine updates computed on different workers.</p>
+    <a href="https://proceedings.mlr.press/v267/niu25c.html">Paper on subsampled Newton methods</a>
+  </article>
+  <article class="card">
+    <h3>RIS-MIMO coded caching</h3>
+    <p>This project studies how to coordinate signal reflections and cached content in a multi-antenna wireless system.</p>
+  </article>
 </div>
-<div class="card">
-<h3>Distributed Optimization</h3>
-<p>Designing efficient and communication-friendly Hessian-based Newton-type algorithms for large-scale machine learning.</p>
-</div>
-</div>
-</section>
-<section id="publications">
-<h2>Publications</h2>
-<h3>2025</h3>
-<ul>
-<li>
-<strong>C. Niu</strong>, Z. Liao, Z. Ling, M. W. Mahoney.<br/>
-<i>Fundamental Bias in Inverting Random Sampling Matrices with Application to Sub-sampled Newton</i>.<br/>
-<a href="https://arxiv.org/abs/2502.13583" target="_blank">arXiv:2502.13583</a> ·
-        <a href="https://arxiv.org/pdf/2502.13583.pdf" target="_blank">[PDF]</a>
-</li>
-</ul>
-<h3>2024</h3>
-<ul>
-<li>
-        H. Li, <strong>C. Niu</strong>.<br/>
-<i>Optimal subsampling for high-dimensional ridge regression</i>.<br/>
-        Knowledge-Based Systems 286, 111426.
-      </li>
-</ul>
-<h3>2023</h3>
-<ul>
-<li>
-        Q. Yan, H. Li, <strong>C. Niu</strong>.<br/>
-<i>Optimal subsampling for functional quantile regression</i>.<br/>
-        Statistical Papers 64 (6), 1943–1968.
-      </li>
-<li>
-<strong>C. Niu</strong>, H. Li.<br/>
-<i>Optimal sampling algorithms for block matrix multiplication</i>.<br/>
-        Journal of Computational and Applied Mathematics 425, 115063.<br/>
-<a href="https://doi.org/10.1016/j.cam.2023.115063" target="_blank">[PDF]</a>
-</li>
-<li>
-        Z. Liao, Y. Xia, <strong>C. Niu</strong>, Y. Xiao.<br/>
-<i>Analysis and Approximate Inference of Large and Dense Random Kronecker Graphs</i>.<br/>
-        CoRR.
-      </li>
-</ul>
 </section>
 <section id="contact">
 <h2>Contact</h2>
 <p class="contact-info">
-      📧 Email: chengmeiniu@hust.edu.cn<br/>
-      📚 Google Scholar: <a href="https://scholar.google.com/citations?user=RV5kIXXNbzoC" target="_blank">Scholar Profile</a>
+  <a href="mailto:chengmeiniu@hust.edu.cn">chengmeiniu@hust.edu.cn</a> ·
+  <a href="https://scholar.google.com/citations?user=RV5kIXXNbzoC">Google Scholar</a> ·
+  <a href="https://github.com/chengmeiniu">GitHub</a>
 </p>
 </section>
 </main>
